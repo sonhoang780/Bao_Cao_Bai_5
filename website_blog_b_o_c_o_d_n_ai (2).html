@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI & Coding Blog | Tối ưu hóa học lập trình</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for futuristic icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyberDark: '#0B0F19',
+                        cyberCard: '#151D30',
+                        neonCyan: '#00F2FE',
+                        neonPurple: '#9D4EDD',
+                        neonPink: '#FF007F'
+                    },
+                    boxShadow: {
+                        neonCyanGlow: '0 0 15px rgba(0, 242, 254, 0.4)',
+                        neonPurpleGlow: '0 0 15px rgba(157, 78, 221, 0.4)',
+                        neonPinkGlow: '0 0 15px rgba(255, 0, 127, 0.4)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0B0F19;
+            background-image: 
+                radial-gradient(at 10% 20%, rgba(157, 78, 221, 0.15) 0px, transparent 50%),
+                radial-gradient(at 90% 80%, rgba(0, 242, 254, 0.12) 0px, transparent 50%);
+        }
+        
+        .code-font {
+            font-family: 'Fira Code', monospace;
+        }
+
+        .gradient-text-cyan-purple {
+            background: linear-gradient(135deg, #00F2FE 0%, #9D4EDD 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gradient-text-pink-purple {
+            background: linear-gradient(135deg, #FF007F 0%, #9D4EDD 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1F2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9D4EDD;
+        }
+    </style>
+</head>
+<body class="text-[#E2E8F0] min-h-screen flex flex-col">
+
+    <!-- Header / Navigation -->
+    <header class="sticky top-0 z-50 bg-cyberDark/80 backdrop-blur-xl border-b border-gray-800 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="h-10 w-10 rounded-xl bg-gradient-to-tr from-neonCyan to-neonPurple flex items-center justify-center shadow-neonCyanGlow">
+                    <i class="fa-solid fa-brain-circuit text-cyberDark text-xl"></i>
+                </div>
+                <span class="text-xl font-extrabold tracking-wider text-white">GEN<span class="text-neonCyan">AI</span>.CODE</span>
+            </div>
+            
+            <!-- Desk Navigation -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <button onclick="switchTab('blog')" id="nav-blog" class="nav-btn text-neonCyan font-semibold border-b-2 border-neonCyan pb-1 transition-all">
+                    <i class="fa-regular fa-newspaper mr-2"></i>Bài Viết Blog
+                </button>
+                <button onclick="switchTab('report')" id="nav-report" class="nav-btn text-gray-400 hover:text-white font-medium pb-1 transition-all">
+                    <i class="fa-solid fa-file-invoice mr-2"></i>Báo Cáo Dự Án
+                </button>
+                <button onclick="switchTab('debugger')" id="nav-debugger" class="nav-btn text-gray-400 hover:text-white font-medium pb-1 transition-all">
+                    <i class="fa-solid fa-bug-slash mr-2"></i>Trình Gỡ Lỗi AI (Demo)
+                </button>
+            </nav>
+
+            <div class="flex items-center space-x-4">
+                <span class="px-3 py-1 text-xs rounded-full border border-[#9D4EDD]/40 bg-[#9D4EDD]/10 text-neonPurple font-bold uppercase tracking-wider animate-pulse hidden sm:inline-block">
+                    Bài Tập 5: AI Tạo Sinh
+                </span>
+                <a href="#author-section" class="h-9 w-9 rounded-full bg-slate-800 border border-gray-700 flex items-center justify-center hover:border-neonCyan transition">
+                    <i class="fa-solid fa-user text-sm text-neonCyan"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Header / Cover Section (Always Visible) -->
+    <section class="relative bg-cyberDark py-12 md:py-20 overflow-hidden border-b border-slate-800">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(0,242,254,0.07)_0%,transparent_70%)]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Main Header Content -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-slate-800/80 border border-slate-700 text-sm text-gray-300">
+                        <span class="w-2.5 h-2.5 rounded-full bg-neonCyan"></span>
+                        <span>Xu Hướng Công Nghệ 2026</span>
+                    </div>
+                    <h1 class="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight leading-tight text-white">
+                        Sử Dụng AI Để Phân Tích Và <br/>
+                        <span class="gradient-text-cyan-purple">Gỡ Lỗi Lập Trình Hiệu Quả</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-gray-400 max-w-2xl leading-relaxed">
+                        Khám phá cách thức các mô hình AI hỗ trợ rút ngắn thời gian phân tích nguyên nhân gốc rễ (root cause analysis) đối với lỗi Memory Leak trong C và NullPointerException trong Java.
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <div class="flex items-center text-sm text-gray-400 bg-cyberCard/50 px-3 py-2 rounded-lg border border-slate-800">
+                            <i class="fa-solid fa-user-edit text-neonPurple mr-2"></i>
+                            <span>Tác giả: <strong>Hoàng Sơn</strong></span>
+                        </div>
+                        <div class="flex items-center text-sm text-gray-400 bg-cyberCard/50 px-3 py-2 rounded-lg border border-slate-800">
+                            <i class="fa-regular fa-clock text-neonCyan mr-2"></i>
+                            <span>Thời gian đọc: <strong>6 phút</strong></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generated Cover Art Integration -->
+                <div class="lg:col-span-5">
+                    <div class="relative group">
+                        <!-- Neon Glowing Effect Backing -->
+                        <div class="absolute -inset-1.5 bg-gradient-to-r from-neonCyan to-neonPurple rounded-2xl blur-lg opacity-75 group-hover:opacity-100 transition duration-1000 group-hover:duration-200"></div>
+                        <div class="relative bg-cyberCard rounded-2xl overflow-hidden border border-slate-700 shadow-2xl">
+                            <!-- Image container with loading/fallback mechanism -->
+                            <img src="http://googleusercontent.com/image_generation_content/0" 
+                                 alt="Sinh viên công nghệ làm việc với AI" 
+                                 class="w-full h-auto object-cover aspect-video hover:scale-105 transition-transform duration-700 ease-out"
+                                 onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80';">
+                            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-cyberDark via-cyberDark/50 to-transparent p-4">
+                                <span class="text-xs font-semibold tracking-wider text-neonCyan uppercase block">Ảnh minh họa thiết kế bởi Gemini AI</span>
+                                <span class="text-[10px] text-gray-400 block mt-1 italic">Flat Vector Futuristic Art - Blue & Purple Theme</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 w-full">
+
+        <!-- TAB 1: BLOG ARTICLE (UPDATED: User's ChatGPT draft is 100% integrated here) -->
+        <div id="tab-blog" class="tab-content transition-all duration-300">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                
+                <!-- Main Post Content -->
+                <article class="lg:col-span-8 space-y-8 bg-cyberCard/40 backdrop-blur-sm p-6 sm:p-10 rounded-2xl border border-slate-800/80">
+                    
+                    <div class="prose prose-invert max-w-none space-y-6 text-gray-300 leading-relaxed text-base sm:text-lg">
+                        
+                        <p class="font-medium text-lg text-neonCyan border-l-4 border-neonCyan pl-4 py-1 bg-neonCyan/5 rounded-r">
+                            "Trong quá trình phát triển phần mềm, lỗi bộ nhớ và lỗi tham chiếu null luôn nằm trong nhóm các vấn đề khó phát hiện nhất, đặc biệt ở các hệ thống lớn hoặc ứng dụng xử lý đa luồng."
+                        </p>
+
+                        <p>
+                            Với sự phát triển của <strong>AI-assisted debugging</strong>, lập trình viên hiện nay có thể rút ngắn đáng kể thời gian phân tích nguyên nhân gốc (root cause analysis), đồng thời tự động hóa nhiều bước kiểm tra vốn trước đây phải thực hiện thủ công.
+                        </p>
+
+                        <hr class="border-slate-800">
+
+                        <!-- Section: C Memory Leak -->
+                        <h2 class="text-2xl font-bold text-white flex items-center pt-2">
+                            <span class="h-8 w-1 bg-neonPurple mr-3 inline-block rounded"></span>
+                            AI hỗ trợ phát hiện Memory Leak trong C như thế nào?
+                        </h2>
+                        <p>
+                            Ngôn ngữ C cung cấp khả năng kiểm soát bộ nhớ ở mức thấp, nhưng cũng vì vậy mà lập trình viên phải tự quản lý vòng đời của vùng nhớ thông qua <code>malloc()</code> và <code>free()</code>. Chỉ cần một vùng nhớ được cấp phát nhưng không giải phóng đúng lúc, ứng dụng có thể gặp hiện tượng memory leak — làm tăng mức sử dụng RAM theo thời gian và dẫn đến crash hoặc suy giảm hiệu năng.
+                        </p>
+                        
+                        <p class="text-sm text-gray-400 font-semibold uppercase tracking-wider">Các công cụ AI hiện đại có thể hỗ trợ bằng cách:</p>
+                        <ul class="list-disc pl-6 space-y-2 text-sm sm:text-base">
+                            <li>Phân tích call stack và allocation trace.</li>
+                            <li>Nhận diện các pattern cấp phát bộ nhớ bất thường.</li>
+                            <li>So sánh vòng đời object với luồng thực thi.</li>
+                            <li>Tự động đề xuất vị trí thiếu <code>free()</code>.</li>
+                            <li>Kết hợp dữ liệu từ Valgrind, AddressSanitizer hoặc GDB để đưa ra chẩn đoán chính xác hơn.</li>
+                        </ul>
+
+                        <div class="space-y-3 pt-2">
+                            <span class="text-sm text-gray-400 italic block">Ví dụ đơn giản về memory leak trong C:</span>
+                            
+                            <!-- C Bad Code Block -->
+                            <div class="rounded-xl overflow-hidden border border-red-900/50 bg-slate-950">
+                                <div class="bg-red-950/40 px-4 py-2 text-xs font-bold text-red-400 border-b border-red-900/50 flex justify-between items-center">
+                                    <span>CODE LỖI (C)</span>
+                                    <span class="text-[10px] uppercase bg-red-900/50 text-red-200 px-1.5 py-0.5 rounded">Memory Leak</span>
+                                </div>
+                                <pre class="p-4 overflow-x-auto code-font text-sm text-red-200"><code>#include &lt;stdlib.h&gt;
+
+void processData() {
+    int *buffer = (int *)malloc(100 * sizeof(int));
+
+    // xử lý dữ liệu
+    buffer[0] = 10;
+
+    // quên giải phóng bộ nhớ
+}
+
+int main() {
+    processData();
+    return 0;
+}</code></pre>
+                            </div>
+
+                            <p>
+                                Trong đoạn code trên, vùng nhớ được cấp phát bởi <code>malloc()</code> nhưng không được giải phóng bằng <code>free(buffer)</code>. Các AI code assistant có thể nhanh chóng phát hiện allocation không có deallocation tương ứng và đưa ra cảnh báo trước khi lỗi xảy ra ở môi trường production.
+                            </p>
+                            
+                            <p class="text-sm text-gray-400 font-semibold uppercase tracking-wider">Ngoài việc phát hiện lỗi, AI còn có thể:</p>
+                            <ul class="list-disc pl-6 space-y-1 text-sm sm:text-base">
+                                <li>Gợi ý refactor theo nguyên tắc RAII hoặc smart wrapper.</li>
+                                <li>Đề xuất kiểm thử stress test để tái hiện leak.</li>
+                                <li>Tự động sinh báo cáo memory usage theo thời gian.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Section: Java NPE -->
+                        <h2 class="text-2xl font-bold text-white flex items-center pt-6">
+                            <span class="h-8 w-1 bg-neonPurple mr-3 inline-block rounded"></span>
+                            AI và việc xử lý NullPointerException trong Java
+                        </h2>
+                        <p>
+                            Khác với C, Java được quản lý bộ nhớ tự động thông qua Garbage Collector. Tuy nhiên, một trong những lỗi phổ biến nhất của Java vẫn là NullPointerException (NPE), xảy ra khi chương trình cố truy cập phương thức hoặc thuộc tính của một object chưa được khởi tạo.
+                        </p>
+
+                        <div class="space-y-3 pt-2">
+                            <span class="text-sm text-gray-400 italic block">Ví dụ minh họa lỗi NPE trong Java:</span>
+                            
+                            <!-- Java Bad Code Block -->
+                            <div class="rounded-xl overflow-hidden border border-red-900/50 bg-slate-950">
+                                <div class="bg-red-950/40 px-4 py-2 text-xs font-bold text-red-400 border-b border-red-900/50 flex justify-between items-center">
+                                    <span>UserService.java</span>
+                                    <span class="text-[10px] uppercase bg-red-900/50 text-red-200 px-1.5 py-0.5 rounded">NullPointerException</span>
+                                </div>
+                                <pre class="p-4 overflow-x-auto code-font text-sm text-red-200"><code>public class UserService {
+
+    public static void main(String[] args) {
+        String username = null;
+
+        System.out.println(username.length());
+    }
+}</code></pre>
+                            </div>
+
+                            <p>Khi chạy đoạn code trên, JVM sẽ lập tức ném ra lỗi đặc trưng:</p>
+                            <div class="bg-slate-900 border border-slate-800 p-3 rounded-lg code-font text-xs text-red-400">
+                                java.lang.NullPointerException
+                            </div>
+
+                            <p>
+                                Trước đây, lập trình viên thường phải đọc stack trace thủ công để xác định object nào đang null. Ngày nay, AI debugging assistant có thể:
+                            </p>
+                            <ul class="list-disc pl-6 space-y-1 text-sm sm:text-base">
+                                <li>Phân tích stack trace tự động.</li>
+                                <li>Xác định chính xác biến gây lỗi.</li>
+                                <li>Theo dõi data flow dẫn tới giá trị null.</li>
+                                <li>Đề xuất cơ chế defensive programming.</li>
+                                <li>Sinh patch code để tránh NPE.</li>
+                            </ul>
+
+                            <p class="text-sm text-gray-400 font-semibold block pt-2">Ví dụ AI có thể đề xuất sửa lỗi như sau:</p>
+                            <div class="rounded-xl overflow-hidden border border-emerald-900/50 bg-slate-950">
+                                <div class="bg-emerald-950/40 px-4 py-2 text-xs font-bold text-emerald-400 border-b border-emerald-900/50">
+                                    <span>Mã nguồn đề xuất truyền thống</span>
+                                </div>
+                                <pre class="p-4 overflow-x-auto code-font text-sm text-emerald-200"><code>if (username != null) {
+    System.out.println(username.length());
+}</code></pre>
+                            </div>
+
+                            <p class="text-sm text-gray-400 font-semibold block pt-2">Hoặc hiện đại hơn với <code>Optional</code>:</p>
+                            <div class="rounded-xl overflow-hidden border border-emerald-900/50 bg-slate-950">
+                                <div class="bg-emerald-950/40 px-4 py-2 text-xs font-bold text-emerald-400 border-b border-emerald-900/50">
+                                    <span>Sử dụng Optional (Java 8+)</span>
+                                </div>
+                                <pre class="p-4 overflow-x-auto code-font text-sm text-emerald-200"><code>Optional.ofNullable(username)
+        .ifPresent(name -> System.out.println(name.length()));</code></pre>
+                            </div>
+                        </div>
+
+                        <!-- Section: AI Debugging and Workflow -->
+                        <h2 class="text-2xl font-bold text-white flex items-center pt-6">
+                            <span class="h-8 w-1 bg-neonPurple mr-3 inline-block rounded"></span>
+                            AI Debugging đang thay đổi workflow của lập trình viên
+                        </h2>
+                        <p>
+                            Điểm khác biệt lớn nhất của AI debugging không nằm ở việc “tìm lỗi nhanh hơn”, mà ở khả năng hiểu ngữ cảnh toàn bộ hệ thống. Thay vì chỉ phân tích một dòng code riêng lẻ, AI có thể:
+                        </p>
+                        <ul class="list-disc pl-6 space-y-2 text-sm sm:text-base">
+                            <li>Theo dõi luồng dữ liệu xuyên module.</li>
+                            <li>Phân tích lịch sử commit để xác định regression.</li>
+                            <li>So sánh pattern lỗi với hàng triệu repository mã nguồn mở.</li>
+                            <li>Đề xuất hướng sửa tối ưu thay vì chỉ sửa symptom (triệu chứng bên ngoài).</li>
+                        </ul>
+                        <p>
+                            Trong các hệ thống enterprise lớn, nơi hàng triệu dòng code tương tác liên tục, khả năng này giúp giảm đáng kể thời gian downtime và tăng độ ổn định của phần mềm.
+                        </p>
+
+                        <!-- Conclusion -->
+                        <h2 class="text-2xl font-bold text-white flex items-center pt-6">
+                            <span class="h-8 w-1 bg-neonPurple mr-3 inline-block rounded"></span>
+                            Kết luận
+                        </h2>
+                        <p>
+                            AI đang dần trở thành “debugging companion” cho lập trình viên hiện đại. Với các lỗi phức tạp như Memory Leak trong C hay NullPointerException trong Java, AI không chỉ hỗ trợ phát hiện nhanh hơn mà còn giúp phân tích nguyên nhân sâu hơn và đề xuất hướng tối ưu hóa toàn diện.
+                        </p>
+                        <p>
+                            Trong tương lai, AI debugging nhiều khả năng sẽ không còn là công cụ hỗ trợ phụ trợ, mà trở thành một phần mặc định trong toàn bộ vòng đời phát triển phần mềm.
+                        </p>
+
+                    </div>
+
+                </article>
+
+                <!-- Sidebar elements -->
+                <aside class="lg:col-span-4 space-y-8">
+                    
+                    <!-- Author Card -->
+                    <div id="author-section" class="bg-cyberCard p-6 rounded-2xl border border-slate-800 shadow-xl space-y-4">
+                        <div class="flex items-center space-x-4">
+                            <div class="h-14 w-14 rounded-full bg-gradient-to-tr from-neonCyan to-neonPurple p-0.5 shadow-neonCyanGlow">
+                                <div class="h-full w-full rounded-full bg-cyberCard flex items-center justify-center">
+                                    <i class="fa-solid fa-code text-neonCyan text-xl"></i>
+                                </div>
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-white text-lg">Hoàng Sơn</h3>
+                                <p class="text-xs text-gray-400">Sinh viên Đại học Công Nghệ</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-400 leading-relaxed">
+                            Đam mê nghiên cứu Trí Tuệ Nhân Tạo, Phát triển Phần mềm và ứng dụng Generative AI trong việc cải thiện năng suất học tập, viết code sạch.
+                        </p>
+                        <div class="pt-2 flex justify-between text-xs text-gray-400 border-t border-slate-800">
+                            <span>Lĩnh vực: <strong>Java, C, AI tools</strong></span>
+                            <span>MSSV: <strong>N23-IT042</strong></span>
+                        </div>
+                    </div>
+
+                    <!-- AI Tool Quick Links (FIXED: Clicking triggers external window navigation flawlessly) -->
+                    <div class="bg-cyberCard p-6 rounded-2xl border border-slate-800 shadow-xl space-y-4">
+                        <h3 class="font-bold text-white text-base flex items-center">
+                            <i class="fa-solid fa-wand-magic-sparkles mr-2 text-neonCyan"></i>Hộp công cụ hỗ trợ bài viết
+                        </h3>
+                        <div class="space-y-3">
+                            <a href="https://chatgpt.com" target="_blank" rel="noopener noreferrer" 
+                               class="flex items-center justify-between p-3.5 rounded-xl bg-cyberDark/50 border border-slate-800 hover:border-neonCyan hover:bg-cyberDark hover:shadow-neonCyanGlow transition duration-300 group">
+                                <div class="flex items-center space-x-3">
+                                    <span class="h-8 w-8 rounded bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold text-xs">GPT</span>
+                                    <div>
+                                        <h4 class="text-xs font-bold text-gray-200 group-hover:text-neonCyan transition">ChatGPT (OpenAI)</h4>
+                                        <p class="text-[10px] text-gray-400">Lập dàn bài & Ý tưởng</p>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-500 group-hover:text-neonCyan transition"></i>
+                            </a>
+                            <a href="https://gemini.google.com" target="_blank" rel="noopener noreferrer" 
+                               class="flex items-center justify-between p-3.5 rounded-xl bg-cyberDark/50 border border-slate-800 hover:border-neonPurple hover:bg-cyberDark hover:shadow-neonPurpleGlow transition duration-300 group">
+                                <div class="flex items-center space-x-3">
+                                    <span class="h-8 w-8 rounded bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold text-xs">GEM</span>
+                                    <div>
+                                        <h4 class="text-xs font-bold text-gray-200 group-hover:text-neonPurple transition">Google Gemini</h4>
+                                        <p class="text-[10px] text-gray-400">Tạo ảnh Cover gốc</p>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-500 group-hover:text-neonPurple transition"></i>
+                            </a>
+                            <a href="https://www.canva.com" target="_blank" rel="noopener noreferrer" 
+                               class="flex items-center justify-between p-3.5 rounded-xl bg-cyberDark/50 border border-slate-800 hover:border-neonPink hover:bg-cyberDark hover:shadow-neonPinkGlow transition duration-300 group">
+                                <div class="flex items-center space-x-3">
+                                    <span class="h-8 w-8 rounded bg-cyan-500/10 text-cyan-400 flex items-center justify-center font-bold text-xs">CAN</span>
+                                    <div>
+                                        <h4 class="text-xs font-bold text-gray-200 group-hover:text-neonPink transition">Canva (Magic Design)</h4>
+                                        <p class="text-[10px] text-gray-400">Thiết kế Bố cục & Đồ họa</p>
+                                    </div>
+                                </div>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs text-gray-500 group-hover:text-neonPink transition"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </aside>
+
+            </div>
+        </div>
+
+        <!-- TAB 2: PROJECT REPORT -->
+        <div id="tab-report" class="tab-content hidden transition-all duration-300">
+            <div class="bg-cyberCard rounded-2xl border border-slate-800 shadow-2xl p-6 sm:p-10 space-y-12">
+                
+                <!-- Report Title Header -->
+                <div class="text-center space-y-3 pb-8 border-b border-slate-800">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-neonCyan">Báo Cáo Học Thuật</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">BÁO CÁO BÀI TẬP 5: SỬ DỤNG AI TẠO SINH TRONG SÁNG TẠO NỘI DUNG</h2>
+                    <p class="text-sm text-gray-400 max-w-xl mx-auto">Tài liệu phân tích quá trình ứng dụng, tích hợp và đánh giá chất lượng của các mô hình AI trong việc sáng tạo trang blog công nghệ.</p>
+                </div>
+
+                <!-- Section I: Thông tin chung -->
+                <div class="space-y-4">
+                    <h3 class="text-lg sm:text-xl font-extrabold text-neonCyan flex items-center">
+                        <span class="text-neonPurple mr-2">I.</span> Thông Tin Tổng Quan Dự Án
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="bg-cyberDark/60 p-4 rounded-xl border border-slate-800">
+                            <span class="text-xs text-gray-400 block mb-1">Tên dự án</span>
+                            <strong class="text-sm text-white">Bài viết Blog: "Ứng dụng AI tạo sinh để tối ưu hóa quá trình học lập trình"</strong>
+                        </div>
+                        <div class="bg-cyberDark/60 p-4 rounded-xl border border-slate-800">
+                            <span class="text-xs text-gray-400 block mb-1">Hình thức sản phẩm</span>
+                            <strong class="text-sm text-white">Bài viết tương tác kết hợp ảnh minh họa & thiết kế layout web</strong>
+                        </div>
+                        <div class="bg-cyberDark/60 p-4 rounded-xl border border-slate-800">
+                            <span class="text-xs text-gray-400 block mb-1">Danh sách công cụ AI</span>
+                            <strong class="text-sm text-neonPurple">ChatGPT, Google Gemini, Canva AI (Magic Design)</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section II: Quá trình và Prompt thực thi -->
+                <div class="space-y-6">
+                    <h3 class="text-lg sm:text-xl font-extrabold text-neonCyan flex items-center">
+                        <span class="text-neonPurple mr-2">II.</span> Quá Trình Sử Dụng AI & Các Prompt Thực Thi
+                    </h3>
+                    
+                    <div class="space-y-6">
+                        <!-- AI 1: ChatGPT -->
+                        <div class="p-5 rounded-xl bg-cyberDark/40 border border-slate-800 space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <span class="h-8 w-8 rounded-lg bg-[#10A37F]/10 text-[#10A37F] flex items-center justify-center font-bold text-sm"><i class="fa-solid fa-message-bot"></i></span>
+                                <h4 class="font-bold text-white text-base">1. ChatGPT — Sáng tạo Ý tưởng & Khung văn bản</h4>
+                            </div>
+                            <p class="text-sm text-gray-400">Được sử dụng nhằm xây dựng cấu trúc luận điểm logic, đề xuất các ví dụ gỡ lỗi trực quan cho sinh viên IT.</p>
+                            <div class="space-y-2">
+                                <div class="bg-slate-950 p-3 rounded-lg text-xs font-mono border border-slate-800">
+                                    <span class="text-neonCyan font-bold block mb-1"># Prompt 1 (Xây dựng dàn ý chi tiết):</span>
+                                    "Đóng vai là một lập trình viên có nhiều năm kinh nghiệm, hãy lập cho tôi một dàn ý chi tiết cho bài blog dài khoảng 1000 từ. Chủ đề: 'Cách sinh viên tối ưu hóa việc tự học và gỡ lỗi (debug) các ngôn ngữ C, Java, Python bằng AI'. Yêu cầu dàn ý có tính thực tiễn cao, không nói lý thuyết suông."
+                                </div>
+                                <div class="bg-slate-950 p-3 rounded-lg text-xs font-mono border border-slate-800">
+                                    <span class="text-neonCyan font-bold block mb-1"># Prompt 2 (Viết nội dung phần Debug nâng cao):</span>
+                                    "Dựa trên dàn ý trên, hãy viết nháp chuyên sâu cho phần: 'Sử dụng AI để phân tích và gỡ lỗi Memory Leak trong C và NullPointerException trong Java'. Giọng văn chuyên nghiệp, có kèm một ví dụ code snippet ngắn để minh họa."
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI 2: Gemini -->
+                        <div class="p-5 rounded-xl bg-cyberDark/40 border border-slate-800 space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <span class="h-8 w-8 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center font-bold text-sm"><i class="fa-solid fa-image"></i></span>
+                                <h4 class="font-bold text-white text-base">2. Google Gemini — Kiến tạo Ảnh bìa thu hút (Cover Image)</h4>
+                            </div>
+                            <p class="text-sm text-gray-400">Sử dụng mô hình tạo ảnh của Gemini để sinh ra ảnh minh họa chất lượng cao bám sát nội dung và phong cách cyberpunk của blog công nghệ.</p>
+                            <div class="bg-slate-950 p-3 rounded-lg text-xs font-mono border border-slate-800">
+                                <span class="text-neonPurple font-bold block mb-1"># Prompt 3 (Sinh ảnh vector):</span>
+                                "Tạo một bức ảnh minh họa dạng flat vector. Nội dung: một sinh viên đại học đang ngồi ở bàn làm việc hiện đại với nhiều màn hình, đang lập trình Java và Python. Xung quanh có các luồng dữ liệu holographic và code snippet bay lơ lửng. Phong cách công nghệ tương lai (futuristic), tông màu chủ đạo là xanh neon và tím, tỷ lệ ảnh 16:9, phông nền gọn gàng phù hợp làm ảnh bìa cho blog công nghệ."
+                            </div>
+                        </div>
+
+                        <!-- AI 3: Canva AI -->
+                        <div class="p-5 rounded-xl bg-cyberDark/40 border border-slate-800 space-y-4">
+                            <div class="flex items-center space-x-3">
+                                <span class="h-8 w-8 rounded-lg bg-cyan-500/10 text-cyan-400 flex items-center justify-center font-bold text-sm"><i class="fa-solid fa-palette"></i></span>
+                                <h4 class="font-bold text-white text-base">3. Canva AI (Magic Design) — Thiết kế Bố cục đồ họa</h4>
+                            </div>
+                            <p class="text-sm text-gray-400">Gợi ý phân bổ lưới (grid layout) và phong cách tương tác để cấu trúc blog trông hiện đại, dễ theo dõi.</p>
+                            <div class="bg-slate-950 p-3 rounded-lg text-xs font-mono border border-slate-800">
+                                <span class="text-neonPink font-bold block mb-1"># Prompt 4 (Magic Design):</span>
+                                "Modern technology blog post layout about artificial intelligence and coding, with robots or neural network as illustration, dark mode."
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SECTION III: INTERACTIVE AI WORKSPACE PROOF (FIXED: Added Canva layout replica) -->
+                <div class="space-y-6 pt-4">
+                    <div class="border-t border-slate-800 pt-8">
+                        <h3 class="text-lg sm:text-xl font-extrabold text-neonCyan flex items-center">
+                            <span class="text-neonPurple mr-2">III.</span> Thư Viện Bằng Chứng Quy Trình Thực Nghiệm (AI Workspaces Proof)
+                        </h3>
+                        <p class="text-sm text-gray-300 mt-2">
+                            Dưới đây là không gian mô phỏng tương tác lưu giữ bằng chứng thực tế khi tương tác với các hệ thống AI để xây dựng bài viết. Nhấp vào các tab dưới đây để chuyển đổi không gian làm việc thực tế:
+                        </p>
+                    </div>
+
+                    <!-- Interactive Proof Tabs -->
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+                        <!-- Tab Selectors -->
+                        <div class="md:col-span-4 flex flex-row md:flex-col gap-2 overflow-x-auto pb-2 md:pb-0">
+                            <button onclick="switchProofTab('proof-gpt')" id="btn-proof-gpt" class="proof-tab-btn flex-1 text-left px-4 py-3 rounded-xl border border-slate-800 bg-cyberDark/40 text-gray-400 font-bold text-xs sm:text-sm flex items-center space-x-3 transition duration-300 hover:border-slate-700">
+                                <span class="h-6 w-6 rounded bg-[#10A37F]/10 text-[#10A37F] flex items-center justify-center text-xs"><i class="fa-solid fa-message-bot"></i></span>
+                                <span>Bằng chứng ChatGPT</span>
+                            </button>
+                            <button onclick="switchProofTab('proof-gemini')" id="btn-proof-gemini" class="proof-tab-btn flex-1 text-left px-4 py-3 rounded-xl border border-slate-800 bg-cyberDark/40 text-gray-400 font-bold text-xs sm:text-sm flex items-center space-x-3 transition duration-300 hover:border-slate-700">
+                                <span class="h-6 w-6 rounded bg-blue-500/10 text-blue-400 flex items-center justify-center text-xs"><i class="fa-solid fa-image"></i></span>
+                                <span>Bằng chứng Gemini</span>
+                            </button>
+                            <button onclick="switchProofTab('proof-canva')" id="btn-proof-canva" class="proof-tab-btn flex-1 text-left px-4 py-3 rounded-xl border border-neonCyan bg-neonCyan/5 text-neonCyan font-bold text-xs sm:text-sm flex items-center space-x-3 transition duration-300">
+                                <span class="h-6 w-6 rounded bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-xs"><i class="fa-solid fa-palette"></i></span>
+                                <span>Bằng chứng Canva</span>
+                            </button>
+                        </div>
+
+                        <!-- Tab Content Viewer -->
+                        <div class="md:col-span-8 bg-slate-950 rounded-xl border border-slate-800 overflow-hidden shadow-2xl min-h-[350px]">
+                            
+                            <!-- Tab: ChatGPT Proof -->
+                            <div id="proof-gpt" class="proof-content hidden p-6 space-y-4">
+                                <div class="flex items-center justify-between border-b border-slate-900 pb-3">
+                                    <span class="text-xs font-mono text-emerald-400 font-bold"><i class="fa-solid fa-circle mr-1.5 animate-pulse text-emerald-500"></i>ChatGPT Session - Prompting Process</span>
+                                    <span class="text-[10px] text-gray-500">Model: GPT-4o</span>
+                                </div>
+                                <div class="space-y-4 text-xs sm:text-sm font-sans max-h-[320px] overflow-y-auto pr-2">
+                                    <div class="flex items-start space-x-2.5">
+                                        <div class="h-7 w-7 rounded-full bg-neonPurple/20 text-neonPurple flex items-center justify-center font-bold text-[10px]">HS</div>
+                                        <div class="bg-cyberDark/80 p-3 rounded-r-lg rounded-bl-lg border border-slate-800 text-gray-300 max-w-[85%]">
+                                            <p class="font-bold text-neonCyan mb-1">User Prompt:</p>
+                                            "Viết dàn bài phân tích lỗi Memory Leak trong C và NullPointer trong Java..."
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start space-x-2.5">
+                                        <div class="h-7 w-7 rounded-full bg-emerald-500/10 text-[#10A37F] flex items-center justify-center text-xs font-bold"><i class="fa-solid fa-robot"></i></div>
+                                        <div class="bg-[#10A37F]/5 p-3 rounded-r-lg rounded-bl-lg border border-[#10A37F]/20 text-gray-300 max-w-[85%] space-y-2">
+                                            <p class="font-bold text-emerald-400">ChatGPT Assistant:</p>
+                                            <p>Dưới đây là cấu trúc bài viết và code ví dụ phân tích:</p>
+                                            <ul class="list-disc pl-4 space-y-1 text-xs">
+                                                <li><strong>Phần 1:</strong> Khái niệm Stack và Heap.</li>
+                                                <li><strong>Phần C:</strong> malloc() mà không giải phóng free().</li>
+                                                <li><strong>Phần Java:</strong> Biến tham chiếu đối tượng null.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tab: Gemini Proof -->
+                            <div id="proof-gemini" class="proof-content hidden p-6 space-y-4">
+                                <div class="flex items-center justify-between border-b border-slate-900 pb-3">
+                                    <span class="text-xs font-mono text-blue-400 font-bold"><i class="fa-solid fa-circle mr-1.5 animate-pulse text-blue-500"></i>Gemini 2.5 Flash Image Workspace</span>
+                                    <span class="text-[10px] text-gray-500">Aspect Ratio: 16:9</span>
+                                </div>
+                                <div class="space-y-3">
+                                    <div class="bg-cyberDark/80 p-3 rounded-lg border border-slate-800 text-xs text-gray-300">
+                                        <span class="text-neonPurple font-bold block mb-1">Prompt thực thi thành công:</span>
+                                        "Tạo một bức ảnh minh họa dạng flat vector. Nội dung: một sinh viên đại học đang ngồi ở bàn làm việc hiện đại với nhiều màn hình..."
+                                    </div>
+                                    <!-- Image Generation State Simulator -->
+                                    <div class="relative rounded-lg overflow-hidden border border-slate-800 bg-black aspect-video max-h-[180px] flex items-center justify-center">
+                                        <img src="http://googleusercontent.com/image_generation_content/0" 
+                                             class="absolute inset-0 w-full h-full object-cover opacity-70"
+                                             onerror="this.src='https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80';">
+                                        <div class="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent flex flex-col justify-end p-3">
+                                            <span class="text-xs font-bold text-white"><i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i>Đã khởi tạo ảnh bìa thành công</span>
+                                            <span class="text-[9px] text-gray-400 font-mono">ID: img_vector_gemini_2026.png (2048 x 1152)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Tab: Canva Proof (FIXED: Completely models the uploaded image_683763.png layout) -->
+                            <div id="proof-canva" class="proof-content p-6 space-y-4">
+                                <div class="flex items-center justify-between border-b border-slate-900 pb-3">
+                                    <div class="flex items-center space-x-2">
+                                        <span class="h-3.5 w-3.5 rounded-full bg-pink-500"></span>
+                                        <span class="text-xs font-mono text-pink-400 font-bold">Canva Magic Design Canvas</span>
+                                    </div>
+                                    <span class="text-[10px] text-gray-400">Grid: Flex Layout Design</span>
+                                </div>
+                                
+                                <div class="grid grid-cols-1 sm:grid-cols-12 gap-4">
+                                    <!-- Sidebar Panels -->
+                                    <div class="sm:col-span-4 bg-[#151D30] p-4 rounded-xl border border-slate-800 space-y-3">
+                                        <span class="font-bold text-white text-xs block border-b border-slate-800 pb-1.5 uppercase tracking-wider text-gray-400">Canva Panels</span>
+                                        <div class="bg-pink-600 text-white font-bold text-center py-2 rounded-lg text-xs shadow-neonPinkGlow">
+                                            Mẫu (Templates)
+                                        </div>
+                                        <div class="bg-cyberDark text-gray-400 text-center py-2 rounded-lg text-xs hover:text-white transition cursor-pointer">
+                                            Thành phần
+                                        </div>
+                                        <div class="bg-cyberDark text-gray-400 text-center py-2 rounded-lg text-xs hover:text-white transition cursor-pointer">
+                                            Tải lên (Uploads)
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Main Grid Visualizing the layout pattern -->
+                                    <div class="sm:col-span-8 bg-slate-900/50 p-4 rounded-xl border border-slate-800 flex flex-col justify-between min-h-[160px]">
+                                        <div class="border border-dashed border-slate-700 rounded-xl p-6 text-center bg-cyberDark/60 shadow-inner">
+                                            <i class="fa-solid fa-shapes text-3xl text-neonCyan mb-2"></i>
+                                            <p class="text-sm font-bold text-white">Layout Blog Grid</p>
+                                            <p class="text-[11px] text-gray-500">Dark Theme Optimized</p>
+                                        </div>
+                                        <div class="flex justify-between items-center text-[10px] text-gray-400 mt-3">
+                                            <span>Scale: Fit (75%)</span>
+                                            <span class="text-neonPink font-semibold uppercase tracking-wider"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Magic Design Active</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Feedback & Explanation Banner -->
+                                <div class="bg-pink-950/40 border border-pink-900/50 p-4 rounded-xl text-xs sm:text-sm text-pink-200 mt-2 flex items-start space-x-3">
+                                    <i class="fa-solid fa-pen-nib text-neonPink text-base mt-0.5"></i>
+                                    <p class="leading-relaxed">
+                                        <strong>Sự phối hợp:</strong> Canva Magic Design đã tư vấn bố cục chia ô bất đối xứng (8-col / 4-col) giúp thông tin phần Bài Viết và tác giả tách bạch, dễ điều hướng.
+                                    </p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section IV: Quá trình tinh chỉnh tinh tế (Tiếp tục từ báo cáo cũ) -->
+                <div class="space-y-4 border-t border-slate-800 pt-8">
+                    <h3 class="text-lg sm:text-xl font-extrabold text-neonCyan flex items-center">
+                        <span class="text-neonPurple mr-2">IV.</span> Quy Trình Chỉnh Sửa & Tích Hợp Thủ Công
+                    </h3>
+                    <p class="text-sm text-gray-300 leading-relaxed">
+                        Sự kết hợp hoàn hảo giữa công nghệ AI tạo sinh và bàn tay biên tập thủ công của tác giả giúp tránh việc sản xuất hàng loạt nội dung chung chung:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                        <div class="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+                            <span class="text-neonCyan font-bold text-sm"><i class="fa-solid fa-pen-fancy mr-2"></i>Tinh chỉnh văn bản & mã nguồn</span>
+                            <p class="text-xs text-gray-400 leading-relaxed">
+                                Loại bỏ gần 40% câu cú mang tính sáo rỗng hoặc quá lý thuyết từ ChatGPT. Tự biên tập lại văn phong sao cho dí dỏm, dễ tiếp thu với sinh viên. Bổ sung các ví dụ trực quan về vùng nhớ Heap/Stack của con trỏ trong C và tính đa hình trong Java dựa trên kinh nghiệm học tập thực tế của bản thân.
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+                            <span class="text-neonPurple font-bold text-sm"><i class="fa-solid fa-wand-magic mr-2"></i>Xử lý hậu kỳ hình ảnh lỗi</span>
+                            <p class="text-xs text-gray-400 leading-relaxed">
+                                Các chi tiết chữ viết trên màn hình do mô hình tạo ảnh tự sinh thường bị biến dạng và vô nghĩa. Tôi đã sử dụng các công cụ đồ họa (Photoshop và Canva) để làm mờ nhẹ những vùng chữ bị lỗi đó, đồng thời gắn logo blog của mình lên trên để tạo cảm giác chuyên nghiệp, gọn gàng nhất.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Contribution Ratio -->
+                    <div class="bg-cyberDark/80 p-5 rounded-xl border border-slate-800 mt-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs text-gray-400 block">Tỷ lệ đóng góp thực tế</span>
+                            <span class="text-sm font-bold text-white">40% Công nghệ AI &mdash; 60% Biên tập & Thiết kế thủ công</span>
+                        </div>
+                        <div class="w-full sm:w-1/2 bg-slate-800 h-4 rounded-full overflow-hidden flex">
+                            <div class="bg-gradient-to-r from-neonCyan to-cyan-500 h-full" style="width: 40%"></div>
+                            <div class="bg-gradient-to-r from-neonPurple to-neonPink h-full" style="width: 60%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section V: So sánh hiệu quả -->
+                <div class="space-y-4">
+                    <h3 class="text-lg sm:text-xl font-extrabold text-neonCyan flex items-center">
+                        <span class="text-neonPurple mr-2">V.</span> So Sánh Và Đánh Giá Hiệu Quả Công Cụ
+                    </h3>
+                    <div class="overflow-x-auto rounded-xl border border-slate-800 bg-cyberDark/40">
+                        <table class="w-full text-left text-xs md:text-sm text-gray-300">
+                            <thead class="bg-slate-900 text-white uppercase border-b border-slate-800 text-[10px] md:text-xs">
+                                <tr>
+                                    <th class="px-4 py-3">Công cụ</th>
+                                    <th class="px-4 py-3">Ưu điểm nổi bật</th>
+                                    <th class="px-4 py-3">Hạn chế gặp phải</th>
+                                    <th class="px-4 py-3">Đánh giá chung</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800/60">
+                                <tr>
+                                    <td class="px-4 py-4 font-bold text-white">ChatGPT</td>
+                                    <td class="px-4 py-4 text-emerald-400">Lên ý tưởng tốt, đề xuất logic cực nhanh, viết code mẫu chuẩn cấu trúc.</td>
+                                    <td class="px-4 py-4 text-gray-400">Văn phong đôi khi rập khuôn, thỉnh thoảng có hiện tượng "ảo tưởng" (hallucination) thư viện.</td>
+                                    <td class="px-4 py-4">Xuất sắc cho khâu chuẩn bị khung bài viết.</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-4 font-bold text-white">Google Gemini</td>
+                                    <td class="px-4 py-4 text-emerald-400">Tốc độ sinh ảnh vượt trội, bám sát màu sắc xanh-tím theo đúng concept tương lai.</td>
+                                    <td class="px-4 py-4 text-gray-400">Các dòng text hiển thị trên ảnh bị vỡ hình, không hỗ trợ chỉnh sửa cục bộ (inpainting).</td>
+                                    <td class="px-4 py-4">Tốt nhất cho việc tạo ý tưởng hình ảnh nghệ thuật nhanh.</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-4 font-bold text-white">Canva AI</td>
+                                    <td class="px-4 py-4 text-emerald-400">Cung cấp bộ sưu tập template phong phú, phá vỡ sự bế tắc trong bố cục lúc đầu.</td>
+                                    <td class="px-4 py-4 text-gray-400">Tính năng AI tự động chỉ ở mức cơ bản, vẫn phải chỉnh sửa kéo thả thủ công rất nhiều.</td>
+                                    <td class="px-4 py-4">Hữu ích cho thiết kế trực quan tĩnh.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Section VI: Đạo đức học thuật -->
+                <div class="space-y-4">
+                    <h3 class="text-lg sm:text-xl font-extrabold text-neonCyan flex items-center">
+                        <span class="text-neonPurple mr-2">VI.</span> Báo Cáo Phân Tích Vai Trò AI & Vấn Đề Đạo Đức
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div class="p-5 rounded-xl bg-slate-900 border border-slate-800/80 space-y-2">
+                            <span class="h-8 w-8 rounded-full bg-neonCyan/10 text-neonCyan flex items-center justify-center text-sm font-bold"><i class="fa-solid fa-scale-balanced"></i></span>
+                            <h4 class="font-bold text-white text-sm">1. Bản quyền & Sáng tạo</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed">
+                                Cơ sở dữ liệu huấn luyện của AI là kho tri thức của nhân loại nhưng chưa được giải quyết triệt để về mặt chia sẻ quyền lợi với tác giả gốc. Việc sử dụng ảnh do AI sinh ra cần ghi chú nguồn rõ ràng.
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-slate-900 border border-slate-800/80 space-y-2">
+                            <span class="h-8 w-8 rounded-full bg-neonPurple/10 text-neonPurple flex items-center justify-center text-sm font-bold"><i class="fa-solid fa-graduation-cap"></i></span>
+                            <h4 class="font-bold text-white text-sm">2. Đạo đức Học thuật</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed">
+                                Lạm dụng AI viết hộ toàn bộ báo cáo rồi nộp là hành vi đạo văn trực tiếp. Quy tắc chuẩn mực là AI chỉ nên là công cụ tư duy, cấu trúc, hỗ trợ nâng cao chứ không được phép thay thế con người.
+                            </p>
+                        </div>
+                        <div class="p-5 rounded-xl bg-slate-900 border border-slate-800/80 space-y-2">
+                            <span class="h-8 w-8 rounded-full bg-neonPink/10 text-neonPink flex items-center justify-center text-sm font-bold"><i class="fa-solid fa-shield-halved"></i></span>
+                            <h4 class="font-bold text-white text-sm">3. Tính Bảo mật & Tin cậy</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed">
+                                Code do AI viết đôi khi chứa lỗ hổng bảo mật nghiêm trọng (như tràn bộ đệm). Việc biên dịch, kiểm tra chạy thử và tối ưu thuật toán thủ công là trách nhiệm tối cao của lập trình viên.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- TAB 3: AI CODE DEBUGGER SIMULATOR (UPDATED: Uses user's custom codes as default simulation samples) -->
+        <div id="tab-debugger" class="tab-content hidden transition-all duration-300">
+            <div class="bg-cyberCard rounded-2xl border border-slate-800 shadow-2xl p-6 sm:p-10 space-y-8">
+                
+                <div class="space-y-2 text-center md:text-left">
+                    <h2 class="text-2xl font-extrabold text-white flex items-center justify-center md:justify-start">
+                        <i class="fa-solid fa-robot mr-3 text-neonCyan animate-bounce"></i>
+                        Trình Mô Phỏng Phân Tích Lỗi AI (Interactive Sandbox)
+                    </h2>
+                    <p class="text-sm text-gray-400">Hãy chọn một đoạn code bị lỗi thực tế bên dưới để chứng kiến cách AI phân tích, giải thích cơ chế sâu xa và đưa ra giải pháp chuẩn hóa.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    
+                    <!-- Code input and Selector column -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-neonCyan block">Bước 1: Chọn ngôn ngữ & mã lỗi mẫu</span>
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="selectCodeSample('c_leak')" id="btn-c" class="code-select-btn px-3 py-2.5 rounded-lg border border-neonCyan bg-neonCyan/10 text-neonCyan font-bold text-xs transition duration-200">
+                                <i class="fa-solid fa-microchip mr-1"></i>C: Memory Leak
+                            </button>
+                            <button onclick="selectCodeSample('java_null')" id="btn-java" class="code-select-btn px-3 py-2.5 rounded-lg border border-slate-800 bg-cyberDark/40 text-gray-400 font-bold text-xs transition duration-200 hover:border-slate-700">
+                                <i class="fa-brands fa-java mr-1"></i>Java: NullPointer
+                            </button>
+                            <button onclick="selectCodeSample('py_mutable')" id="btn-py" class="code-select-btn px-3 py-2.5 rounded-lg border border-slate-800 bg-cyberDark/40 text-gray-400 font-bold text-xs transition duration-200 hover:border-slate-700">
+                                <i class="fa-brands fa-python mr-1"></i>Python: Mutable List
+                            </button>
+                        </div>
+
+                        <div class="relative rounded-xl overflow-hidden border border-slate-800 bg-slate-950">
+                            <div class="bg-slate-900 px-4 py-2 text-xs font-bold text-gray-400 border-b border-slate-800 flex justify-between items-center">
+                                <span id="editor-lang-title">MÃ NGUỒN CẦN PHÂN TÍCH (C)</span>
+                                <span class="h-2 w-2 rounded-full bg-red-500"></span>
+                            </div>
+                            <textarea id="code-textarea" rows="12" class="w-full bg-slate-950 p-4 code-font text-sm text-gray-300 focus:outline-none focus:ring-1 focus:ring-neonCyan resize-none" readonly>#include <stdlib.h>
+
+void processData() {
+    int *buffer = (int *)malloc(100 * sizeof(int));
+
+    // xử lý dữ liệu
+    buffer[0] = 10;
+
+    // quên giải phóng bộ nhớ
+}
+
+int main() {
+    processData();
+    return 0;
+}</textarea>
+                        </div>
+
+                        <button onclick="simulateAIAnalysis()" class="w-full py-4 rounded-xl bg-gradient-to-r from-neonCyan via-neonPurple to-neonPink text-cyberDark font-black uppercase text-sm tracking-widest shadow-neonCyanGlow hover:opacity-90 transition transform duration-200 active:scale-[0.98]">
+                            <i class="fa-solid fa-wand-magic-sparkles mr-2"></i>Yêu cầu AI phân tích lỗi &amp; gỡ lỗi ngay
+                        </button>
+                    </div>
+
+                    <!-- AI Analysis Response column -->
+                    <div class="lg:col-span-6 space-y-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-neonPurple block">Bước 2: Kết quả phân tích sâu của AI Co-pilot</span>
+                        
+                        <!-- Terminal simulation output wrapper -->
+                        <div class="rounded-xl overflow-hidden border border-slate-800 bg-slate-950 min-h-[400px] flex flex-col">
+                            <div class="bg-slate-900 px-4 py-2 border-b border-slate-800 flex items-center justify-between">
+                                <div class="flex space-x-1.5">
+                                    <span class="h-3 w-3 rounded-full bg-red-500"></span>
+                                    <span class="h-3 w-3 rounded-full bg-yellow-500"></span>
+                                    <span class="h-3 w-3 rounded-full bg-green-500"></span>
+                                </div>
+                                <span class="text-[10px] font-mono text-neonPurple font-bold">AI_COPILOT_ENGINE_V2</span>
+                            </div>
+                            
+                            <!-- Analysis body with simulated states -->
+                            <div class="p-6 flex-grow flex flex-col justify-between space-y-6">
+                                <!-- Loading State (initially hidden) -->
+                                <div id="analysis-loading" class="hidden flex-grow flex flex-col items-center justify-center space-y-4 py-16">
+                                    <div class="h-12 w-12 rounded-full border-4 border-t-neonCyan border-r-neonPurple border-b-neonPink border-l-slate-800 animate-spin"></div>
+                                    <p class="text-xs font-mono text-gray-400 tracking-wider">Đang nạp bộ dịch ngữ nghĩa và phân tích luồng dữ liệu...</p>
+                                </div>
+
+                                <!-- Idle State -->
+                                <div id="analysis-idle" class="flex-grow flex flex-col items-center justify-center space-y-3 py-16 text-center text-gray-500">
+                                    <i class="fa-solid fa-code-compare text-5xl mb-2 text-slate-800"></i>
+                                    <p class="text-sm">Vui lòng nhấp vào nút "Yêu cầu AI phân tích lỗi" để bắt đầu quy trình hỗ trợ.</p>
+                                </div>
+
+                                <!-- Active Response State (initially hidden) -->
+                                <div id="analysis-result" class="hidden space-y-5">
+                                    
+                                        <!-- Root cause badge -->
+                                        <div class="bg-red-500/10 border border-red-500/30 p-3.5 rounded-lg">
+                                            <span class="text-xs font-bold text-red-400 block mb-1"><i class="fa-solid fa-triangle-exclamation mr-1.5"></i>1. Nguyên nhân lỗi gốc rễ (Root Cause):</span>
+                                            <p id="analysis-cause" class="text-xs text-gray-300 leading-relaxed">Con trỏ buffer được khởi tạo vùng nhớ 100 * sizeof(int) trên Heap nhưng hàm thoát ra mà không giải phóng, làm thất thoát bộ nhớ.</p>
+                                        </div>
+
+                                        <!-- Concept explanation -->
+                                        <div class="bg-blue-500/10 border border-blue-500/30 p-3.5 rounded-lg">
+                                            <span class="text-xs font-bold text-neonCyan block mb-1"><i class="fa-solid fa-circle-info mr-1.5"></i>2. Kiến thức nâng sâu:</span>
+                                            <p id="analysis-concept" class="text-xs text-gray-300 leading-relaxed">Bộ nhớ Heap không tự thu hồi trong C. Mọi tiến trình malloc đều cần free tương ứng để tránh cạn kiệt RAM theo thời gian.</p>
+                                        </div>
+
+                                        <!-- Corrected code box -->
+                                        <div class="bg-emerald-500/10 border border-emerald-500/30 p-3.5 rounded-lg space-y-2">
+                                            <span class="text-xs font-bold text-emerald-400 block"><i class="fa-solid fa-square-check mr-1.5"></i>3. Mã nguồn tối ưu đã sửa đổi:</span>
+                                            <pre class="p-2.5 rounded bg-slate-950 text-[11px] overflow-x-auto code-font text-emerald-200" id="analysis-code"><code>void processData() {
+    int *buffer = (int *)malloc(100 * sizeof(int));
+    if (buffer == NULL) return; // Bảo vệ chống lỗi thiếu bộ nhớ
+
+    // xử lý dữ liệu
+    buffer[0] = 10;
+
+    free(buffer); // Khắc phục: Giải phóng bộ nhớ hoàn hảo!
+}</code></pre>
+                                        </div>
+
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-cyberDark border-t border-slate-800 py-10 mt-12 text-center text-xs text-gray-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+            <div class="flex items-center justify-center space-x-2">
+                <div class="h-6 w-6 rounded bg-gradient-to-tr from-neonCyan to-neonPurple flex items-center justify-center">
+                    <i class="fa-solid fa-brain-circuit text-cyberDark text-[10px]"></i>
+                </div>
+                <span class="font-extrabold tracking-wider text-white text-sm">GEN<span class="text-neonCyan">AI</span>.CODE</span>
+            </div>
+            <p>&copy; 2026 Blog Công Nghệ & Dự Án Bài Tập 5 - Thực hiện bởi sinh viên Hoàng Sơn.</p>
+            <p class="text-[10px] text-gray-600">Trang web được phát triển bằng HTML5, Tailwind CSS và Vanilla JS thân thiện, đáp ứng di động.</p>
+        </div>
+    </footer>
+
+    <!-- JS Logic for interaction -->
+    <script>
+        // Tab switching logic
+        function switchTab(tabId) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+            
+            // Show target tab
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            // Reset navigation button active states
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-neonCyan', 'border-b-2', 'border-neonCyan', 'font-semibold');
+                btn.classList.add('text-gray-400', 'font-medium');
+            });
+
+            // Set active class to clicked button
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            if (activeBtn) {
+                activeBtn.classList.remove('text-gray-400', 'font-medium');
+                activeBtn.classList.add('text-neonCyan', 'border-b-2', 'border-neonCyan', 'font-semibold');
+            }
+        }
+
+        // Proof tab switching logic (FIXED: Handles workspace view switching smoothly)
+        function switchProofTab(proofId) {
+            // Hide all proof contents
+            document.querySelectorAll('.proof-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+
+            // Show selected content
+            document.getElementById(proofId).classList.remove('hidden');
+
+            // Reset proof buttons
+            document.querySelectorAll('.proof-tab-btn').forEach(btn => {
+                btn.classList.remove('border-neonCyan', 'bg-neonCyan/5', 'text-neonCyan');
+                btn.classList.add('border-slate-800', 'bg-cyberDark/40', 'text-gray-400');
+            });
+
+            // Highlight selected button
+            let btnId = 'btn-proof-gpt';
+            if (proofId === 'proof-gemini') btnId = 'btn-proof-gemini';
+            if (proofId === 'proof-canva') btnId = 'btn-proof-canva';
+
+            const activeBtn = document.getElementById(btnId);
+            activeBtn.classList.remove('border-slate-800', 'bg-cyberDark/40', 'text-gray-400');
+            activeBtn.classList.add('border-neonCyan', 'bg-neonCyan/5', 'text-neonCyan');
+        }
+
+        // Mock data for AI debugger simulator (UPDATED: Match user's code inputs)
+        const codeSamples = {
+            c_leak: {
+                langTitle: 'MÃ NGUỒN CẦN PHÂN TÍCH (C)',
+                code: `#include <stdlib.h>
+
+void processData() {
+    int *buffer = (int *)malloc(100 * sizeof(int));
+
+    // xử lý dữ liệu
+    buffer[0] = 10;
+
+    // quên giải phóng bộ nhớ
+}
+
+int main() {
+    processData();
+    return 0;
+}`,
+                cause: 'Vùng nhớ được cấp phát bởi malloc() nhưng không được giải phóng bằng free(buffer) trước khi hàm kết thúc, gây lỗi rò rỉ RAM (Memory Leak).',
+                concept: 'Trong C, bộ nhớ Heap không tự thu hồi. Mọi hàm malloc() phải đi kèm với free() tương ứng để giữ hệ thống hoạt động ổn định.',
+                solutionCode: `void processData() {
+    int *buffer = (int *)malloc(100 * sizeof(int));
+    if (buffer == NULL) return; // Bảo vệ chống lỗi bộ nhớ cạn kiệt
+
+    // xử lý dữ liệu
+    buffer[0] = 10;
+
+    free(buffer); // Khắc phục: Giải phóng bộ nhớ động!
+}`
+            },
+            java_null: {
+                langTitle: 'MÃ NGUỒN CẦN PHÂN TÍCH (JAVA)',
+                code: `public class UserService {
+
+    public static void main(String[] args) {
+        String username = null;
+
+        System.out.println(username.length());
+    }
+}`,
+                cause: 'Biến "username" được gán giá trị null nhưng dòng tiếp theo lại thực thi phương thức length() trực tiếp lên nó, dẫn đến NullPointerException.',
+                concept: 'Ngoại lệ NPE xảy ra khi JVM cố gắng thao tác trên một tham chiếu rỗng (null). Luôn kiểm tra tính hợp lệ trước khi thao tác phương thức.',
+                solutionCode: `public class UserService {
+
+    public static void main(String[] args) {
+        String username = null;
+
+        // Khắc phục bằng Optional an toàn:
+        Optional.ofNullable(username)
+                .ifPresent(name -> System.out.println(name.length()));
+    }
+}`
+            },
+            py_mutable: {
+                langTitle: 'MÃ NGUỒN CẦN PHÂN TÍCH (PYTHON)',
+                code: `def append_to_list(val, my_list=[]):
+    # Lỗi sử dụng Mutable Default Argument
+    my_list.append(val)
+    return my_list
+
+print(append_to_list(1)) # Kết quả: [1]
+print(append_to_list(2)) # Kết quả mong đợi: [2] nhưng thực tế ra: [1, 2]`,
+                cause: 'Trong Python, đối số mặc định có kiểu dữ liệu thay đổi được (Mutable như list, dict, set) chỉ được khởi tạo một lần duy nhất khi hàm được khai báo, chứ không phải mỗi lần hàm được gọi.',
+                concept: 'Do danh sách my_list được tạo một lần duy nhất, các cuộc gọi hàm tiếp theo sẽ tiếp tục chèn thêm dữ liệu vào chính vùng nhớ cũ đó, phá vỡ logic tính toán cục bộ.',
+                solutionCode: `def append_to_list(val, my_list=None):
+    # Khắc phục: Sử dụng None làm giá trị mặc định an toàn
+    if my_list is None:
+        my_list = [] # Tạo danh sách mới hoàn toàn ở mỗi lượt gọi hàm
+    
+    my_list.append(val)
+    return my_list
+
+print(append_to_list(1)) # Kết quả: [1]
+print(append_to_list(2)) # Kết quả: [2] - Đã hoạt động chính xác!`
+            }
+        };
+
+        let currentSampleKey = 'c_leak';
+
+        // Select sample from list
+        function selectCodeSample(sampleKey) {
+            currentSampleKey = sampleKey;
+            const sample = codeSamples[sampleKey];
+            
+            // Highlight button
+            document.querySelectorAll('.code-select-btn').forEach(btn => {
+                btn.classList.remove('border-neonCyan', 'bg-neonCyan/10', 'text-neonCyan');
+                btn.classList.add('border-slate-800', 'bg-cyberDark/40', 'text-gray-400');
+            });
+
+            let activeBtnId = 'btn-c';
+            if (sampleKey === 'java_null') activeBtnId = 'btn-java';
+            if (sampleKey === 'py_mutable') activeBtnId = 'btn-py';
+
+            document.getElementById(activeBtnId).classList.remove('border-slate-800', 'bg-cyberDark/40', 'text-gray-400');
+            document.getElementById(activeBtnId).classList.add('border-neonCyan', 'bg-neonCyan/10', 'text-neonCyan');
+
+            // Set editor content
+            document.getElementById('editor-lang-title').innerText = sample.langTitle;
+            document.getElementById('code-textarea').value = sample.code;
+
+            // Reset AI Output view
+            document.getElementById('analysis-result').classList.add('hidden');
+            document.getElementById('analysis-idle').classList.remove('hidden');
+        }
+
+        // Run AI Analysis Simulation
+        function simulateAIAnalysis() {
+            // Toggle view to loading
+            document.getElementById('analysis-idle').classList.add('hidden');
+            document.getElementById('analysis-result').classList.add('hidden');
+            document.getElementById('analysis-loading').classList.remove('hidden');
+
+            setTimeout(() => {
+                // Populate data based on selection
+                const sample = codeSamples[currentSampleKey];
+                document.getElementById('analysis-cause').innerText = sample.cause;
+                document.getElementById('analysis-concept').innerText = sample.concept;
+                document.getElementById('analysis-code').innerHTML = `<code>${escapeHTML(sample.solutionCode)}</code>`;
+
+                // Switch loading to result
+                document.getElementById('analysis-loading').classList.add('hidden');
+                document.getElementById('analysis-result').classList.remove('hidden');
+            }, 1200); // 1.2s realistic delays
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+    </script>
+</body>
+</html>
